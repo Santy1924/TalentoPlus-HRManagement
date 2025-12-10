@@ -1,0 +1,22 @@
+@model TalentoPlus.Web.Models.DepartmentViewModel
+
+@{
+    ViewData["Title"] = "Eliminar Departamento";
+}
+
+<div class="alert alert-danger">
+    <h3>¿Estás seguro de que deseas eliminar este departamento?</h3>
+    <p>Esta acción no se puede deshacer.</p>
+</div>
+
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

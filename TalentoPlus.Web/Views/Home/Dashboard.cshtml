@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Empleados</h5>
+                <p class="card-text">Administra la información de los empleados.</p>
+                <a asp-controller="Employee" asp-action="Index" class="btn btn-primary">Ir a Empleados</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Departamentos</h5>
+                <p class="card-text">Gestiona los departamentos de la empresa.</p>
+                <a asp-controller="Department" asp-action="Index" class="btn btn-success">Ir a Departamentos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-robot"></i> Asistente de IA</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Haz preguntas sobre tus datos, por ejemplo: <em>"¿Cuántos empleados hay en Tecnología?"</em></p>
+                
+                <div class="input-group mb-3">
+                    <input type="text" id="aiQuestion" class="form-control" placeholder="Escribe tu pregunta aquí..." aria-label="Pregunta IA">
+                    <button class="btn btn-primary" type="button" id="btnAskAi">Preguntar</button>
+                </div>
+
+                <div id="aiResponseContainer" class="alert alert-secondary d-none">
+                    <strong>Respuesta:</strong> <span id="aiResponseText"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('btnAskAi').addEventListener('click', async () => {
+            const questionInput = document.getElementById('aiQuestion');
+            const responseContainer = document.getElementById('aiResponseContainer');
+            const responseText = document.getElementById('aiResponseText');
+            const btn = document.getElementById('btnAskAi');
+
+            const question = questionInput.value.trim();
+            if (!question) return;
+
+            // UI Loading State
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Pensando...';
+            responseContainer.classList.add('d-none');
+
+            try {
+                const response = await fetch('/Home/AskAi', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(question)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Error en la solicitud');
+                }
+
+                const data = await response.json();
+                responseText.innerText = data.answer;
+                responseContainer.classList.remove('d-none');
+                responseContainer.classList.remove('alert-danger');
+                responseContainer.classList.add('alert-secondary');
+            } catch (error) {
+                responseText.innerText = "Ocurrió un error al consultar la IA. Por favor intenta de nuevo.";
+                responseContainer.classList.remove('d-none');
+                responseContainer.classList.remove('alert-secondary');
+                responseContainer.classList.add('alert-danger');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Preguntar';
+            }
+        });
+    </script>
+}

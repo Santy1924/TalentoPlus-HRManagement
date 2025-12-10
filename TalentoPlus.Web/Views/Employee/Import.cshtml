@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Importar Empleados";
+}
+
+<h2>Importar Empleados desde Excel</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Import" enctype="multipart/form-data" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label for="file" class="form-label">Seleccione el archivo Excel (.xlsx)</label>
+                <input type="file" name="file" class="form-control" accept=".xlsx" required />
+            </div>
+
+            <div class="alert alert-info">
+                <strong>Formato esperado (Columnas):</strong><br />
+                1. Nombre | 2. Apellido | 3. Documento | 4. Email | 5. Teléfono <br />
+                6. Fecha Nac. | 7. Cargo | 8. Salario | 9. Fecha Inicio | 10. Departamento
+            </div>
+
+            <button type="submit" class="btn btn-primary">Importar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+**/bin
+**/obj
+**/out
+**/.vs
+**/.vscode
+**/.git
+**/.gitignore
+**/Dockerfile
+**/docker-compose.yml
+**/.env
+**/node_modules
+**/*.user
+**/*.suo
+**/.DS_Store
